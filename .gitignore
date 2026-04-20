@@ -217,4 +217,5 @@ __marimo__/
 .streamlit/secrets.toml
 
 .DS_Store
-.vercel
+etl_lms.py
+etl_sis.py
