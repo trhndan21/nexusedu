@@ -8,52 +8,29 @@ A20-App-007/
 │   ├── PRD.md                   # Product Requirements Document
 │   ├── REPO_STRUCTURE.md        # File này
 │   ├── GIT_WORKFLOW.md          # Quy trình Git & branching
+│   ├── PROMPT_GUIDE.md          # Hướng dẫn viết và quản lý Prompt AI
 │   └── DATA_DICTIONARY.md       # Mô tả các trường dữ liệu LMS/SIS
+│
+├── frontend/                    # [MỚI] Giao diện người dùng (Next.js/React)
 │
 ├── src/                         # Toàn bộ source code của ứng dụng
 │   ├── agents/                  # Các node & logic LangGraph
-│   │   ├── llms.py              # Khởi tạo và cấu hình LLM models
-│   │   ├── nodes.py             # Định nghĩa tất cả các node trong graph
-│   │   ├── state.py             # Định nghĩa AgentState (schema trạng thái)
-│   │   ├── schemas.py           # Pydantic schemas cho input/output
-│   │   └── utils.py             # Các hàm tiện ích dùng chung
-│   │
 │   ├── api/                     # Backend API (FastAPI)
-│   │   ├── routes/              # Các endpoint API
-│   │   ├── models/              # Request/Response models
-│   │   └── main.py              # Điểm khởi động FastAPI app
-│   │
 │   ├── prompts/                 # Prompt templates (versioned)
-│   │   └── v1/
-│   │       ├── planner/
-│   │       ├── sql_generator/
-│   │       └── responder/
-│   │
 │   ├── tools/                   # Custom tools cho Agent
-│   │
-│   ├── etl/                     # Scripts xử lý & nạp dữ liệu
-│   │   ├── csv_parser.py        # Parser cho file CSV từ LMS/SIS
-│   │   └── risk_engine.py       # Logic xác định sinh viên rủi ro
-│   │
+│   ├── etl/                     # Scripts xử lý & nạp dữ liệu (CSV parsers)
 │   ├── telemetry/               # Logging & tracking
 │   └── agent.py                 # Điểm khởi động chính của AI Agent
 │
-├── data/                        # Database files (KHÔNG commit file .db lên git)
-│
+├── data/                        # Database local (KHÔNG commit file .duckdb lên git)
 ├── tests/                       # Unit & integration tests
-│   ├── test_agent_graph.py
-│   ├── test_api.py
-│   └── test_robust_outputs.py
-│
 ├── scripts/                     # Scripts vận hành (CI/CD, hooks)
-│   └── setup_hooks.sh
-│
-├── .env.example                 # Template biến môi trường (KHÔNG chứa secret thật)
-├── pyproject.toml               # Cấu hình dự án & dependencies (dùng uv)
-├── AGENTS.md                    # Quy tắc bắt buộc khi dùng AI coding agents
-├── GEMINI.md                    # Hướng dẫn tổng quan dự án cho AI agents
-├── JOURNAL.md                   # Nhật ký hàng tuần (cập nhật mỗi thứ Hai)
-└── WORKLOG.md                   # Ghi chép quyết định kỹ thuật & ADR
+├── .env.example                 # Template biến môi trường
+├── pyproject.toml               # Cấu hình dự án (dùng uv)
+├── AGENTS.md                    # Quy tắc bắt buộc khi dùng AI agents
+├── GEMINI.md                    # Hướng dẫn cho AI agents
+├── JOURNAL.md                   # Nhật ký hàng tuần
+└── WORKLOG.md                   # Ghi chép quyết định kỹ thuật
 ```
 
 ## Quy tắc đặt tên file
@@ -75,5 +52,5 @@ A20-App-007/
 Xem file `.gitignore` để biết danh sách đầy đủ. Các mục quan trọng nhất:
 *   File `.env` (chứa API keys thật)
 *   Thư mục `.ai-log/` (được push tự động bởi git hook riêng)
-*   File `*.db` (database file nhị phân, quá lớn và thường xuyên thay đổi)
+*   File `*.duckdb` (database file nhị phân, quá lớn và thường xuyên thay đổi)
 *   Thư mục `__pycache__/` và `.venv/`
