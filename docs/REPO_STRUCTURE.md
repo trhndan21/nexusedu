@@ -8,10 +8,9 @@ A20-App-007/
 │   ├── PRD.md                   # Product Requirements Document
 │   ├── REPO_STRUCTURE.md        # File này
 │   ├── GIT_WORKFLOW.md          # Quy trình Git & branching
-│   ├── PROMPT_GUIDE.md          # Hướng dẫn viết và quản lý Prompt AI
 │   └── DATA_DICTIONARY.md       # Mô tả các trường dữ liệu LMS/SIS
 │
-├── frontend/                    # [MỚI] Giao diện người dùng (Next.js/React)
+├── frontend/                    # [MỚI] Giao diện người dùng
 │
 ├── src/                         # Toàn bộ source code của ứng dụng
 │   ├── agents/                  # Các node & logic LangGraph
@@ -52,5 +51,5 @@ A20-App-007/
 Xem file `.gitignore` để biết danh sách đầy đủ. Các mục quan trọng nhất:
 *   File `.env` (chứa API keys thật)
 *   Thư mục `.ai-log/` (được push tự động bởi git hook riêng)
-*   File `*.duckdb` (database file nhị phân, quá lớn và thường xuyên thay đổi)
+*   File `*.db` (database file nhị phân, quá lớn và thường xuyên thay đổi)
 *   Thư mục `__pycache__/` và `.venv/`
