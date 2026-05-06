@@ -486,34 +486,42 @@ class SqlAlchemyAdvisorRepository:
         name: str,
     ) -> None:
         """Link a user to an advisor profile, creating one if necessary."""
-        # 1. Check if an advisor with this user_id already exists
-        stmt = select(Advisor).where(Advisor.user_id == user_id)
-        result = await self.session.execute(stmt)
-        advisor = result.scalar_one_or_none()
-
-        if advisor:
-            advisor.email = email
-            advisor.name = name
+        from src.infrastructure.database.models import User
+        
+        stmt_user = select(User).where(User.id == user_id)
+        result_user = await self.session.execute(stmt_user)
+        user = result_user.scalar_one_or_none()
+        if not user:
             return
 
-        # 2. Check if an advisor with this email already exists but is not linked
-        stmt = select(Advisor).where(Advisor.email == email, Advisor.user_id.is_(None))
+        # 1. Check if user is already linked
+        if user.advisor_id:
+            stmt = select(Advisor).where(Advisor.advisor_id == user.advisor_id)
+            result = await self.session.execute(stmt)
+            advisor = result.scalar_one_or_none()
+            if advisor:
+                advisor.email = email
+                advisor.name = name
+                return
+
+        # 2. Check if an advisor with this email already exists
+        stmt = select(Advisor).where(Advisor.email == email)
         result = await self.session.execute(stmt)
         advisor = result.scalar_one_or_none()
 
         if advisor:
-            advisor.user_id = user_id
+            user.advisor_id = advisor.advisor_id
             advisor.name = name
             return
 
         # 3. Create new advisor profile
         new_advisor = Advisor(
             advisor_id=uuid.uuid4(),
-            user_id=user_id,
             email=email,
             name=name,
         )
         self.session.add(new_advisor)
+        user.advisor_id = new_advisor.advisor_id
 
 
 class SqlAlchemyIdempotencyRepository:
