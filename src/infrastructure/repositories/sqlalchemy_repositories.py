@@ -336,7 +336,8 @@ class SqlAlchemyAdvisorRepository:
 
     async def get_by_user_id(self, user_id: uuid.UUID) -> DomainAdvisor | None:
         """Retrieve an advisor by their associated user ID."""
-        stmt = select(Advisor).where(Advisor.user_id == user_id)
+        from src.infrastructure.database.models import User
+        stmt = select(Advisor).join(User, User.advisor_id == Advisor.advisor_id).where(User.id == user_id)
         result = await self.session.execute(stmt)
         advisor = result.scalar_one_or_none()
         return DataMapper.to_domain_advisor(advisor) if advisor else None
