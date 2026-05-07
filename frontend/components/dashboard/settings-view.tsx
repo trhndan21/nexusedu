@@ -626,7 +626,7 @@ export function SettingsView() {
             <TabsContent value="integrations" className="grid gap-6">
                 <Form {...form}>
                     <form
-                        id="settings-booking-form"
+                        id="settings-profile-form"
                         onSubmit={form.handleSubmit(onSubmit)}
                         className="grid gap-6"
                     >
@@ -863,19 +863,6 @@ export function SettingsView() {
                                     )}
                                 />
 
-                                <div className="flex justify-end">
-                                    <Button
-                                        type="submit"
-                                        disabled={
-                                            updateProfileMutation.isPending
-                                        }
-                                        className="rounded-lg"
-                                    >
-                                        {updateProfileMutation.isPending
-                                            ? "Đang lưu..."
-                                            : "Lưu liên kết"}
-                                    </Button>
-                                </div>
                             </CardContent>
                         </Card>
                     </form>
