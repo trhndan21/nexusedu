@@ -61,6 +61,14 @@ async def update_my_profile(
         advisor_entity.office = update_data.office
     if update_data.bio is not None:
         advisor_entity.bio = update_data.bio
+    if update_data.google_booking_url is not None:
+        advisor_entity.google_booking_url = update_data.google_booking_url or None
+    if update_data.microsoft_booking_url is not None:
+        advisor_entity.microsoft_booking_url = update_data.microsoft_booking_url or None
+    if update_data.preferred_booking_provider is not None:
+        advisor_entity.preferred_booking_provider = (
+            update_data.preferred_booking_provider
+        )
 
     await advisor_repo.save(advisor_entity)
 
@@ -74,6 +82,9 @@ async def update_my_profile(
         faculty=advisor_entity.faculty,
         office=advisor_entity.office,
         bio=advisor_entity.bio,
+        google_booking_url=advisor_entity.google_booking_url,
+        microsoft_booking_url=advisor_entity.microsoft_booking_url,
+        preferred_booking_provider=advisor_entity.preferred_booking_provider,
     )
 
 @router.get('/profile/{advisor_id}')
