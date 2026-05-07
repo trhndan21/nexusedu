@@ -250,8 +250,32 @@ export function SettingsView() {
         }
     }, [profile, form]);
 
+    // Backend phone field uses an E.164 PhoneNumberValidator; coerce
+    // common Vietnamese inputs ("0913...") into "+84..." and drop
+    // anything we can't recognise so the API doesn't 500 on partial
+    // input.
+    const normalizePhone = (raw: string | null | undefined): string | null => {
+        if (!raw) return null;
+        const trimmed = raw.trim();
+        if (!trimmed) return null;
+        const digits = trimmed.replace(/\D/g, "");
+        if (!digits) return null;
+        if (trimmed.startsWith("+")) {
+            return digits.length >= 8 && digits.length <= 15
+                ? `+${digits}`
+                : null;
+        }
+        if (digits.startsWith("0") && digits.length >= 9 && digits.length <= 11) {
+            return `+84${digits.slice(1)}`;
+        }
+        return null;
+    };
+
     const onSubmit = (values: AdvisorProfileUpdate) => {
-        updateProfileMutation.mutate(values);
+        updateProfileMutation.mutate({
+            ...values,
+            phone: normalizePhone(values.phone),
+        });
     };
 
     const profileInputClass =
