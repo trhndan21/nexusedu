@@ -59,6 +59,9 @@ class AdvisorQueryHandler:
             faculty=advisor.faculty,
             office=advisor.office,
             bio=advisor.bio,
+            google_booking_url=advisor.google_booking_url,
+            microsoft_booking_url=advisor.microsoft_booking_url,
+            preferred_booking_provider=advisor.preferred_booking_provider,
         )
 
     async def handle_get_user_advisor_points(self, user_id: UUID) -> int:
