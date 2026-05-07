@@ -366,6 +366,9 @@ class SqlAlchemyAdvisorRepository:
                 faculty=advisor.faculty,
                 office=advisor.office,
                 bio=advisor.bio,
+                google_booking_url=advisor.google_booking_url,
+                microsoft_booking_url=advisor.microsoft_booking_url,
+                preferred_booking_provider=advisor.preferred_booking_provider,
             )
         )
         await self.session.execute(stmt)
