@@ -24,7 +24,7 @@ from src.presentation.schemas.advisor import AdvisorProfileUpdate
 
 router = APIRouter(prefix='/advisors', tags=['advisors'])
 
-@router.get('/me/profile')
+@router.get('/profile')
 async def get_my_profile(
     advisor_query_handler: Annotated[
         AdvisorQueryHandler,
@@ -39,7 +39,7 @@ async def get_my_profile(
         raise HTTPException(status_code=404, detail=str(e)) from e
 
 
-@router.patch('/me/profile')
+@router.patch('/profile')
 async def update_my_profile(
     update_data: AdvisorProfileUpdate,
     user: Annotated[User, Depends(current_active_user)],
