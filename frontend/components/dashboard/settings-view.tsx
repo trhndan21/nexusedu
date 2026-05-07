@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import {
     User,
     Sparkles,
@@ -76,6 +77,75 @@ const sessions = [
         lastActive: "4 ngày trước",
     },
 ];
+
+function MicrosoftBookingsLogo() {
+    return (
+        <div
+            aria-label="Microsoft Bookings"
+            className="grid size-14 grid-cols-2 grid-rows-2 gap-[3px] rounded-md p-1"
+        >
+            <span className="rounded-sm bg-[#F25022]" />
+            <span className="rounded-sm bg-[#7FBA00]" />
+            <span className="rounded-sm bg-[#00A4EF]" />
+            <span className="rounded-sm bg-[#FFB900]" />
+        </div>
+    );
+}
+
+function BookingProviderCard({
+    logo,
+    productName,
+    productSubtitle,
+    accentClass,
+    children,
+}: {
+    logo: React.ReactNode;
+    productName: string;
+    productSubtitle: string;
+    accentClass: string;
+    children: React.ReactNode;
+}) {
+    return (
+        <Card className="overflow-hidden rounded-2xl border-border/60">
+            <div
+                className={`flex items-center gap-4 border-b border-border/60 bg-gradient-to-br ${accentClass} px-5 py-4`}
+            >
+                <div className="grid size-16 shrink-0 place-items-center rounded-xl bg-white shadow-sm ring-1 ring-border/60 dark:bg-slate-900">
+                    {logo}
+                </div>
+                <div className="min-w-0">
+                    <h3 className="text-base font-semibold text-foreground">
+                        {productName}
+                    </h3>
+                    <p className="text-xs text-muted-foreground">
+                        {productSubtitle}
+                    </p>
+                </div>
+            </div>
+            <CardContent className="grid gap-5 p-5">{children}</CardContent>
+        </Card>
+    );
+}
+
+function BookingHowTo({ steps }: { steps: React.ReactNode[] }) {
+    return (
+        <div className="rounded-xl border border-dashed border-border/60 bg-muted/30 p-4">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Hướng dẫn lấy liên kết
+            </p>
+            <ol className="grid gap-2 text-sm leading-relaxed text-foreground">
+                {steps.map((step, i) => (
+                    <li key={i} className="flex gap-3">
+                        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary/15 text-[11px] font-semibold text-primary">
+                            {i + 1}
+                        </span>
+                        <span className="min-w-0">{step}</span>
+                    </li>
+                ))}
+            </ol>
+        </div>
+    );
+}
 
 export function SettingsView() {
     // Persisted risk threshold (array used by Slider component)
@@ -554,28 +624,98 @@ export function SettingsView() {
 
             {/* Integrations */}
             <TabsContent value="integrations" className="grid gap-6">
-                <Card className="rounded-2xl border-border/60">
-                    <CardHeader className="pb-3">
-                        <CardTitle className="flex items-center gap-2">
-                            <Plug className="size-4 text-primary" />
-                            Liên kết đặt lịch
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="mb-5 text-sm text-muted-foreground">
-                            Dán liên kết trang đặt lịch cá nhân của bạn từ
-                            Google Calendar Appointment Schedule hoặc Microsoft
-                            Bookings with me. Nudge AI sẽ chèn liên kết này thay
-                            cho liên kết mặc định, và trang đặt lịch công khai
-                            sẽ nhúng trực tiếp giao diện đặt lịch của nhà cung
-                            cấp.
-                        </p>
-                        <Form {...form}>
-                            <form
-                                id="settings-booking-form"
-                                onSubmit={form.handleSubmit(onSubmit)}
-                                className="grid gap-5"
+                <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-primary/8 via-primary/3 to-transparent p-5">
+                    <div className="flex items-start gap-3">
+                        <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary">
+                            <Plug className="size-5" />
+                        </div>
+                        <div className="space-y-1">
+                            <h2 className="font-semibold text-foreground">
+                                Liên kết đặt lịch của bạn
+                            </h2>
+                            <p className="text-sm leading-relaxed text-muted-foreground">
+                                NexusEdu sẽ tự động chèn liên kết này vào email
+                                gửi sinh viên thay cho liên kết mặc định. Trang
+                                đặt lịch công khai cũng nhúng trực tiếp giao
+                                diện của nhà cung cấp bạn chọn — sinh viên
+                                không phải rời NexusEdu.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <Form {...form}>
+                    <form
+                        id="settings-booking-form"
+                        onSubmit={form.handleSubmit(onSubmit)}
+                        className="grid gap-6"
+                    >
+                        <div className="grid gap-5 md:grid-cols-2">
+                            <BookingProviderCard
+                                logo={
+                                    <Image
+                                        src="/logos/google-calendar.png"
+                                        alt="Google Calendar"
+                                        width={56}
+                                        height={56}
+                                        className="size-14 object-contain"
+                                    />
+                                }
+                                productName="Google Calendar"
+                                productSubtitle="Appointment schedule"
+                                accentClass="from-[#4285F4]/10 via-[#34A853]/5 to-[#FBBC04]/10"
                             >
+                                <BookingHowTo
+                                    steps={[
+                                        <>
+                                            Mở{" "}
+                                            <a
+                                                href="https://calendar.google.com"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="font-medium text-primary hover:underline"
+                                            >
+                                                calendar.google.com
+                                            </a>{" "}
+                                            trên trình duyệt (cần tài khoản
+                                            Google Workspace hoặc Google One).
+                                        </>,
+                                        <>
+                                            Bấm nút{" "}
+                                            <strong>Create</strong> ở góc trên
+                                            bên trái → chọn{" "}
+                                            <strong>
+                                                Appointment schedule
+                                            </strong>
+                                            .
+                                        </>,
+                                        <>
+                                            Đặt tiêu đề (vd. "Tư vấn học vụ"),
+                                            thời lượng <strong>30 phút</strong>
+                                            , chọn các khung giờ bạn sẵn sàng
+                                            tiếp sinh viên trong tuần.
+                                        </>,
+                                        <>
+                                            Bấm <strong>Save</strong> →
+                                            Calendar quay về màn hình chính →
+                                            bấm vào schedule vừa tạo.
+                                        </>,
+                                        <>
+                                            Bấm{" "}
+                                            <strong>
+                                                Open booking page
+                                            </strong>{" "}
+                                            (hoặc <strong>Share</strong> →{" "}
+                                            <strong>Copy link</strong>) →
+                                            copy URL bắt đầu bằng{" "}
+                                            <code className="rounded bg-muted px-1 py-0.5 text-[11px] font-mono">
+                                                calendar.app.google/
+                                            </code>
+                                            .
+                                        </>,
+                                    ]}
+                                />
+
                                 <FormField
                                     control={form.control}
                                     name="google_booking_url"
@@ -584,8 +724,7 @@ export function SettingsView() {
                                             <FormLabel
                                                 className={profileLabelClass}
                                             >
-                                                Google Calendar Appointment
-                                                Schedule
+                                                Liên kết Appointment schedule
                                             </FormLabel>
                                             <FormControl>
                                                 <Input
@@ -598,14 +737,68 @@ export function SettingsView() {
                                                     }
                                                 />
                                             </FormControl>
-                                            <p className="text-xs text-muted-foreground">
-                                                Lấy từ Google Calendar →
-                                                Settings → Appointment schedules
-                                                → Share booking page.
-                                            </p>
                                             <FormMessage />
                                         </FormItem>
                                     )}
+                                />
+                            </BookingProviderCard>
+
+                            <BookingProviderCard
+                                logo={<MicrosoftBookingsLogo />}
+                                productName="Microsoft Bookings"
+                                productSubtitle="With me · Outlook"
+                                accentClass="from-[#F25022]/10 via-[#7FBA00]/5 to-[#00A4EF]/10"
+                            >
+                                <BookingHowTo
+                                    steps={[
+                                        <>
+                                            Mở{" "}
+                                            <a
+                                                href="https://outlook.office.com/bookwithme"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="font-medium text-primary hover:underline"
+                                            >
+                                                outlook.office.com/bookwithme
+                                            </a>{" "}
+                                            (đăng nhập tài khoản Microsoft
+                                            365 của trường).
+                                        </>,
+                                        <>
+                                            Bấm{" "}
+                                            <strong>
+                                                Create a meeting type
+                                            </strong>{" "}
+                                            (hoặc{" "}
+                                            <strong>
+                                                Create new meeting type
+                                            </strong>
+                                            ).
+                                        </>,
+                                        <>
+                                            Đặt tên (vd. "Tư vấn cố vấn học
+                                            tập"), thời lượng{" "}
+                                            <strong>30 phút</strong>, chọn{" "}
+                                            <strong>Public</strong> và bật{" "}
+                                            <strong>Online meeting</strong> để
+                                            tự sinh link Teams.
+                                        </>,
+                                        <>
+                                            Cấu hình giờ làm việc{" "}
+                                            (Working hours) phù hợp lịch của
+                                            bạn → bấm <strong>Save</strong>.
+                                        </>,
+                                        <>
+                                            Tại trang Bookings with me, bấm{" "}
+                                            <strong>Share</strong> trên
+                                            meeting type vừa tạo → copy URL
+                                            bắt đầu bằng{" "}
+                                            <code className="rounded bg-muted px-1 py-0.5 text-[11px] font-mono">
+                                                outlook.office.com/bookwithme/
+                                            </code>
+                                            .
+                                        </>,
+                                    ]}
                                 />
 
                                 <FormField
@@ -616,7 +809,7 @@ export function SettingsView() {
                                             <FormLabel
                                                 className={profileLabelClass}
                                             >
-                                                Microsoft Bookings with me
+                                                Liên kết Bookings with me
                                             </FormLabel>
                                             <FormControl>
                                                 <Input
@@ -629,15 +822,20 @@ export function SettingsView() {
                                                     }
                                                 />
                                             </FormControl>
-                                            <p className="text-xs text-muted-foreground">
-                                                Lấy từ outlook.office.com/bookwithme
-                                                → Share my page.
-                                            </p>
                                             <FormMessage />
                                         </FormItem>
                                     )}
                                 />
+                            </BookingProviderCard>
+                        </div>
 
+                        <Card className="rounded-2xl border-border/60">
+                            <CardHeader className="pb-3">
+                                <CardTitle className="text-base">
+                                    Tuỳ chọn
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent className="grid gap-5">
                                 <FormField
                                     control={form.control}
                                     name="preferred_booking_provider"
@@ -646,7 +844,8 @@ export function SettingsView() {
                                             <FormLabel
                                                 className={profileLabelClass}
                                             >
-                                                Nhà cung cấp ưu tiên cho nudge
+                                                Nhà cung cấp ưu tiên khi
+                                                NexusEdu chèn link vào email
                                             </FormLabel>
                                             <FormControl>
                                                 <RadioGroup
@@ -658,23 +857,27 @@ export function SettingsView() {
                                                                 : v,
                                                         )
                                                     }
-                                                    className="grid gap-2"
+                                                    className="grid gap-2 sm:grid-cols-3"
                                                 >
-                                                    <Label className="flex items-center gap-2 text-sm font-normal text-foreground">
+                                                    <Label className="flex cursor-pointer items-center gap-2 rounded-lg border border-border/60 px-3 py-2 text-sm font-normal text-foreground hover:bg-muted/50 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
                                                         <RadioGroupItem value="" />
-                                                        Tự động (ưu tiên Google
-                                                        nếu cả hai có)
+                                                        Tự động
                                                     </Label>
-                                                    <Label className="flex items-center gap-2 text-sm font-normal text-foreground">
+                                                    <Label className="flex cursor-pointer items-center gap-2 rounded-lg border border-border/60 px-3 py-2 text-sm font-normal text-foreground hover:bg-muted/50 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
                                                         <RadioGroupItem value="google" />
                                                         Google
                                                     </Label>
-                                                    <Label className="flex items-center gap-2 text-sm font-normal text-foreground">
+                                                    <Label className="flex cursor-pointer items-center gap-2 rounded-lg border border-border/60 px-3 py-2 text-sm font-normal text-foreground hover:bg-muted/50 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
                                                         <RadioGroupItem value="microsoft" />
                                                         Microsoft
                                                     </Label>
                                                 </RadioGroup>
                                             </FormControl>
+                                            <p className="text-xs text-muted-foreground">
+                                                "Tự động" sẽ ưu tiên Google
+                                                nếu cả hai liên kết đều được
+                                                lưu.
+                                            </p>
                                             <FormMessage />
                                         </FormItem>
                                     )}
@@ -693,10 +896,10 @@ export function SettingsView() {
                                             : "Lưu liên kết"}
                                     </Button>
                                 </div>
-                            </form>
-                        </Form>
-                    </CardContent>
-                </Card>
+                            </CardContent>
+                        </Card>
+                    </form>
+                </Form>
             </TabsContent>
 
             {/* Security */}
