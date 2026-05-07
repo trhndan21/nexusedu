@@ -78,19 +78,6 @@ const sessions = [
     },
 ];
 
-function MicrosoftBookingsLogo() {
-    return (
-        <div
-            aria-label="Microsoft Bookings"
-            className="grid size-14 grid-cols-2 grid-rows-2 gap-[3px] rounded-md p-1"
-        >
-            <span className="rounded-sm bg-[#F25022]" />
-            <span className="rounded-sm bg-[#7FBA00]" />
-            <span className="rounded-sm bg-[#00A4EF]" />
-            <span className="rounded-sm bg-[#FFB900]" />
-        </div>
-    );
-}
 
 function BookingProviderCard({
     logo,
@@ -101,7 +88,7 @@ function BookingProviderCard({
 }: {
     logo: React.ReactNode;
     productName: string;
-    productSubtitle: string;
+    productSubtitle?: string;
     accentClass: string;
     children: React.ReactNode;
 }) {
@@ -117,9 +104,11 @@ function BookingProviderCard({
                     <h3 className="text-base font-semibold text-foreground">
                         {productName}
                     </h3>
-                    <p className="text-xs text-muted-foreground">
-                        {productSubtitle}
-                    </p>
+                    {productSubtitle ? (
+                        <p className="text-xs text-muted-foreground">
+                            {productSubtitle}
+                        </p>
+                    ) : null}
                 </div>
             </div>
             <CardContent className="grid gap-5 p-5">{children}</CardContent>
@@ -666,7 +655,6 @@ export function SettingsView() {
                                     />
                                 }
                                 productName="Google Calendar"
-                                productSubtitle="Appointment schedule"
                                 accentClass="from-[#4285F4]/10 via-[#34A853]/5 to-[#FBBC04]/10"
                             >
                                 <BookingHowTo
@@ -681,8 +669,7 @@ export function SettingsView() {
                                             >
                                                 calendar.google.com
                                             </a>{" "}
-                                            trên trình duyệt (cần tài khoản
-                                            Google Workspace hoặc Google One).
+                                            trên trình duyệt.
                                         </>,
                                         <>
                                             Bấm nút{" "}
@@ -694,15 +681,14 @@ export function SettingsView() {
                                             .
                                         </>,
                                         <>
-                                            Đặt tiêu đề (vd. "Tư vấn học vụ"),
-                                            thời lượng <strong>30 phút</strong>
+                                            Đặt tiêu đề (vd: "Tư vấn học tập"),
+                                            thời lượng <strong>15 phút</strong>
                                             , chọn các khung giờ bạn sẵn sàng
                                             tiếp sinh viên trong tuần.
                                         </>,
                                         <>
-                                            Bấm <strong>Save</strong> →
-                                            Calendar quay về màn hình chính →
-                                            bấm vào schedule vừa tạo.
+                                            Set working hours phù hợp lịch của
+                                            bạn → bấm <strong>Save</strong>.
                                         </>,
                                         <>
                                             Bấm{" "}
@@ -748,10 +734,17 @@ export function SettingsView() {
                             </BookingProviderCard>
 
                             <BookingProviderCard
-                                logo={<MicrosoftBookingsLogo />}
-                                productName="Microsoft Bookings"
-                                productSubtitle="With me · Outlook"
-                                accentClass="from-[#F25022]/10 via-[#7FBA00]/5 to-[#00A4EF]/10"
+                                logo={
+                                    <Image
+                                        src="/logos/outlook.png"
+                                        alt="Microsoft Outlook"
+                                        width={56}
+                                        height={56}
+                                        className="size-14 object-contain"
+                                    />
+                                }
+                                productName="Outlook Calendar"
+                                accentClass="from-[#0F6CBD]/15 via-[#0F6CBD]/5 to-[#0F6CBD]/10"
                             >
                                 <BookingHowTo
                                     steps={[
@@ -766,7 +759,7 @@ export function SettingsView() {
                                                 outlook.office.com/bookwithme
                                             </a>{" "}
                                             (đăng nhập tài khoản Microsoft
-                                            365 của trường).
+                                            365).
                                         </>,
                                         <>
                                             Bấm{" "}
@@ -780,16 +773,15 @@ export function SettingsView() {
                                             ).
                                         </>,
                                         <>
-                                            Đặt tên (vd. "Tư vấn cố vấn học
+                                            Đặt tên (vd: "Tư vấn học
                                             tập"), thời lượng{" "}
-                                            <strong>30 phút</strong>, chọn{" "}
+                                            <strong>15 phút</strong>, chọn{" "}
                                             <strong>Public</strong> và bật{" "}
                                             <strong>Online meeting</strong> để
-                                            tự sinh link Teams.
+                                            tự sinh link.
                                         </>,
                                         <>
-                                            Cấu hình giờ làm việc{" "}
-                                            (Working hours) phù hợp lịch của
+                                            Set working hours phù hợp lịch của
                                             bạn → bấm <strong>Save</strong>.
                                         </>,
                                         <>
