@@ -66,6 +66,9 @@ class DataMapper:
             faculty=orm_advisor.faculty,
             office=orm_advisor.office,
             bio=orm_advisor.bio,
+            google_booking_url=orm_advisor.google_booking_url,
+            microsoft_booking_url=orm_advisor.microsoft_booking_url,
+            preferred_booking_provider=orm_advisor.preferred_booking_provider,
         )
 
     @staticmethod
