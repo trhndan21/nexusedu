@@ -241,6 +241,9 @@ class Advisor(Base):
     faculty: Mapped[str | None] = mapped_column(String)
     office: Mapped[str | None] = mapped_column(String)
     bio: Mapped[str | None] = mapped_column(Text)
+    google_booking_url: Mapped[str | None] = mapped_column(String(512))
+    microsoft_booking_url: Mapped[str | None] = mapped_column(String(512))
+    preferred_booking_provider: Mapped[str | None] = mapped_column(String(16))
 
     # Relationships
     user: Mapped[User | None] = relationship('User', uselist=False)
