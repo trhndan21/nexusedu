@@ -1,10 +1,11 @@
 """DTOs for advisor-related operations."""
 
 from dataclasses import dataclass
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, EmailStr, Field, PositiveInt
+from pydantic_extra_types.phone_numbers import PhoneNumber, PhoneNumberValidator
 
 # ========== QUERY =========
 
@@ -64,7 +65,9 @@ class AdvisorProfileDTO(BaseModel):
     name: str
     email: EmailStr
     title: str | None = Field(default=None)
-    phone: str | None = None
+    phone: (
+        Annotated[PhoneNumber | str, PhoneNumberValidator(number_format='E164')] | None
+    ) = None
     faculty: str | None = None
     office: str | None = None
     bio: str | None = None
