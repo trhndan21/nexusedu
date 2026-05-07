@@ -205,6 +205,9 @@ export const AdvisorPointsSchema = z.object({
 });
 export type AdvisorPoints = z.infer<typeof AdvisorPointsSchema>;
 
+export const BookingProviderSchema = z.enum(["google", "microsoft"]);
+export type BookingProvider = z.infer<typeof BookingProviderSchema>;
+
 export const AdvisorProfileReadSchema = z.object({
   advisor_id: z.string(),
   name: z.string().nullable().optional(),
@@ -214,6 +217,9 @@ export const AdvisorProfileReadSchema = z.object({
   faculty: z.string().nullable().optional(),
   office: z.string().nullable().optional(),
   bio: z.string().nullable().optional(),
+  google_booking_url: z.string().nullable().optional(),
+  microsoft_booking_url: z.string().nullable().optional(),
+  preferred_booking_provider: BookingProviderSchema.nullable().optional(),
 });
 export type AdvisorProfileRead = z.infer<typeof AdvisorProfileReadSchema>;
 
@@ -224,6 +230,9 @@ export const AdvisorProfileUpdateSchema = z.object({
   faculty: z.string().nullable().optional(),
   office: z.string().nullable().optional(),
   bio: z.string().nullable().optional(),
+  google_booking_url: z.string().nullable().optional(),
+  microsoft_booking_url: z.string().nullable().optional(),
+  preferred_booking_provider: BookingProviderSchema.nullable().optional(),
 });
 export type AdvisorProfileUpdate = z.infer<typeof AdvisorProfileUpdateSchema>;
 
