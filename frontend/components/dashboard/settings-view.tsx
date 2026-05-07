@@ -196,7 +196,7 @@ export function SettingsView() {
 
     // Reclassify existing dataset when the risk threshold changes so Alert Center updates.
     const { dataset, setDataset } = useDataset();
-    
+
     const queryClient = useQueryClient();
     const { data: profile, isLoading: isProfileLoading } = useQuery({
         queryKey: ["advisor-profile"],
@@ -277,11 +277,11 @@ export function SettingsView() {
                 stats.draftEmails !== dataset.draftEmails ||
                 // shallow compare problemCounts by keys we care about
                 (stats.problemCounts.failed_final || 0) !==
-                    (dataset.problemCounts?.failed_final || 0) ||
+                (dataset.problemCounts?.failed_final || 0) ||
                 (stats.problemCounts.failed_midterm || 0) !==
-                    (dataset.problemCounts?.failed_midterm || 0) ||
+                (dataset.problemCounts?.failed_midterm || 0) ||
                 (stats.problemCounts.low_average || 0) !==
-                    (dataset.problemCounts?.low_average || 0);
+                (dataset.problemCounts?.low_average || 0);
 
             if (hasChanged) {
                 setDataset({
@@ -358,166 +358,166 @@ export function SettingsView() {
                                 <Skeleton className="h-10 w-full" />
                             </div>
                         ) : (
-                        <Form {...form}>
-                            <form id="settings-profile-form" onSubmit={form.handleSubmit(onSubmit)} className="grid gap-5">
-                                <div className="flex items-center gap-4 rounded-xl border border-slate-200/80 bg-white/70 p-3 dark:border-slate-700 dark:bg-slate-900/80">
-                                    <div className="grid size-20 place-items-center rounded-2xl bg-primary/10 text-primary text-2xl font-semibold ring-2 ring-primary/20">
-                                        {profile?.name ? profile.name.slice(0,2).toUpperCase() : "AD"}
+                            <Form {...form}>
+                                <form id="settings-profile-form" onSubmit={form.handleSubmit(onSubmit)} className="grid gap-5">
+                                    <div className="flex items-center gap-4 rounded-xl border border-slate-200/80 bg-white/70 p-3 dark:border-slate-700 dark:bg-slate-900/80">
+                                        <div className="grid size-20 place-items-center rounded-2xl bg-primary/10 text-primary text-2xl font-semibold ring-2 ring-primary/20">
+                                            {profile?.name ? profile.name.slice(0, 2).toUpperCase() : "AD"}
+                                        </div>
+                                        <div className="flex min-h-20 flex-col justify-center gap-1.5">
+                                            <Button
+                                                type="button"
+                                                variant="outline"
+                                                size="sm"
+                                                className="h-10 rounded-lg border-slate-300 bg-white px-4 text-slate-700 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-slate-100"
+                                                onClick={() => toast.info("Đang phát triển", { description: "Tính năng tải ảnh đang được cập nhật." })}
+                                            >
+                                                <Upload className="size-4" />
+                                                Tải ảnh
+                                            </Button>
+                                            <p className="font-mono text-[11px] text-muted-foreground">
+                                                PNG · JPG · 2MB
+                                            </p>
+                                        </div>
                                     </div>
-                                    <div className="flex min-h-20 flex-col justify-center gap-1.5">
-                                        <Button
-                                            type="button"
-                                            variant="outline"
-                                            size="sm"
-                                            className="h-10 rounded-lg border-slate-300 bg-white px-4 text-slate-700 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-slate-100"
-                                            onClick={() => toast.info("Đang phát triển", { description: "Tính năng tải ảnh đang được cập nhật." })}
-                                        >
-                                            <Upload className="size-4" />
-                                            Tải ảnh
-                                        </Button>
-                                        <p className="font-mono text-[11px] text-muted-foreground">
-                                            PNG · JPG · 2MB
-                                        </p>
-                                    </div>
-                                </div>
 
-                                <div className="grid gap-4 md:grid-cols-2">
-                                    <FormField
-                                        control={form.control}
-                                        name="name"
-                                        render={({ field }) => (
-                                            <FormItem className="grid gap-1.5">
-                                                <FormLabel className={profileLabelClass}>Họ và tên</FormLabel>
-                                                <FormControl>
-                                                    <Input
-                                                        {...field}
-                                                        value={field.value || ""}
-                                                        placeholder="Nhập họ và tên"
-                                                        className={profileInputClass}
-                                                    />
-                                                </FormControl>
-                                                <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
-                                    <FormField
-                                        control={form.control}
-                                        name="title"
-                                        render={({ field }) => (
-                                            <FormItem className="grid gap-1.5">
-                                                <FormLabel className={profileLabelClass}>Chức danh</FormLabel>
-                                                <FormControl>
-                                                    <Input
-                                                        {...field}
-                                                        value={field.value || ""}
-                                                        placeholder="Ví dụ: Cố vấn học tập"
-                                                        className={profileInputClass}
-                                                    />
-                                                </FormControl>
-                                                <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
-                                    <div className="grid gap-1.5">
-                                        <Label htmlFor="email" className={profileLabelClass}>Email trường</Label>
-                                        <Input
-                                            id="email"
-                                            type="email"
-                                            value={profile?.email || ""}
-                                            disabled
-                                            className="h-11 rounded-xl border border-slate-300 bg-white px-4 text-slate-600 placeholder:text-slate-400 shadow-sm shadow-slate-200/45 disabled:cursor-not-allowed disabled:opacity-100 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300 dark:placeholder:text-slate-500 dark:shadow-none"
+                                    <div className="grid gap-4 md:grid-cols-2">
+                                        <FormField
+                                            control={form.control}
+                                            name="name"
+                                            render={({ field }) => (
+                                                <FormItem className="grid gap-1.5">
+                                                    <FormLabel className={profileLabelClass}>Họ và tên</FormLabel>
+                                                    <FormControl>
+                                                        <Input
+                                                            {...field}
+                                                            value={field.value || ""}
+                                                            placeholder="Nhập họ và tên"
+                                                            className={profileInputClass}
+                                                        />
+                                                    </FormControl>
+                                                    <FormMessage />
+                                                </FormItem>
+                                            )}
+                                        />
+                                        <FormField
+                                            control={form.control}
+                                            name="title"
+                                            render={({ field }) => (
+                                                <FormItem className="grid gap-1.5">
+                                                    <FormLabel className={profileLabelClass}>Chức danh</FormLabel>
+                                                    <FormControl>
+                                                        <Input
+                                                            {...field}
+                                                            value={field.value || ""}
+                                                            placeholder="Ví dụ: Cố vấn học tập"
+                                                            className={profileInputClass}
+                                                        />
+                                                    </FormControl>
+                                                    <FormMessage />
+                                                </FormItem>
+                                            )}
+                                        />
+                                        <div className="grid gap-1.5">
+                                            <Label htmlFor="email" className={profileLabelClass}>Email trường</Label>
+                                            <Input
+                                                id="email"
+                                                type="email"
+                                                value={profile?.email || ""}
+                                                disabled
+                                                className="h-11 rounded-xl border border-slate-300 bg-white px-4 text-slate-600 placeholder:text-slate-400 shadow-sm shadow-slate-200/45 disabled:cursor-not-allowed disabled:opacity-100 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300 dark:placeholder:text-slate-500 dark:shadow-none"
+                                            />
+                                        </div>
+                                        <FormField
+                                            control={form.control}
+                                            name="phone"
+                                            render={({ field }) => (
+                                                <FormItem className="grid gap-1.5">
+                                                    <FormLabel className={profileLabelClass}>Số điện thoại</FormLabel>
+                                                    <FormControl>
+                                                        <Input
+                                                            {...field}
+                                                            value={field.value || ""}
+                                                            placeholder="Ví dụ: +84 9xx xxx xxx"
+                                                            className={profileInputClass}
+                                                        />
+                                                    </FormControl>
+                                                    <FormMessage />
+                                                </FormItem>
+                                            )}
                                         />
                                     </div>
-                                    <FormField
-                                        control={form.control}
-                                        name="phone"
-                                        render={({ field }) => (
-                                            <FormItem className="grid gap-1.5">
-                                                <FormLabel className={profileLabelClass}>Số điện thoại</FormLabel>
-                                                <FormControl>
-                                                    <Input
-                                                        {...field}
-                                                        value={field.value || ""}
-                                                        placeholder="Ví dụ: +84 9xx xxx xxx"
-                                                        className={profileInputClass}
-                                                    />
-                                                </FormControl>
-                                                <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
-                                </div>
 
-                                <div className="grid gap-4 md:grid-cols-2">
-                                    <FormField
-                                        control={form.control}
-                                        name="faculty"
-                                        render={({ field }) => (
-                                            <FormItem className="grid gap-1.5">
-                                                <FormLabel className={profileLabelClass}>Khoa</FormLabel>
-                                                <Select onValueChange={field.onChange} value={field.value || "cntt"}>
+                                    <div className="grid gap-4 md:grid-cols-2">
+                                        <FormField
+                                            control={form.control}
+                                            name="faculty"
+                                            render={({ field }) => (
+                                                <FormItem className="grid gap-1.5">
+                                                    <FormLabel className={profileLabelClass}>Khoa</FormLabel>
+                                                    <Select onValueChange={field.onChange} value={field.value || "cntt"}>
+                                                        <FormControl>
+                                                            <SelectTrigger className={`${profileInputClass} [&_svg]:text-slate-500 dark:[&_svg]:text-slate-400`}>
+                                                                <SelectValue placeholder="Chọn khoa" />
+                                                            </SelectTrigger>
+                                                        </FormControl>
+                                                        <SelectContent>
+                                                            <SelectItem value="cntt">Công nghệ thông tin</SelectItem>
+                                                            <SelectItem value="ktpm">Kỹ thuật phần mềm</SelectItem>
+                                                            <SelectItem value="httt">Hệ thống thông tin</SelectItem>
+                                                            <SelectItem value="attt">An toàn thông tin</SelectItem>
+                                                        </SelectContent>
+                                                    </Select>
+                                                    <FormMessage />
+                                                </FormItem>
+                                            )}
+                                        />
+                                        <FormField
+                                            control={form.control}
+                                            name="office"
+                                            render={({ field }) => (
+                                                <FormItem className="grid gap-1.5">
+                                                    <FormLabel className={profileLabelClass}>Phòng làm việc</FormLabel>
                                                     <FormControl>
-                                                        <SelectTrigger className={`${profileInputClass} [&_svg]:text-slate-500 dark:[&_svg]:text-slate-400`}>
-                                                            <SelectValue placeholder="Chọn khoa" />
-                                                        </SelectTrigger>
+                                                        <Input
+                                                            {...field}
+                                                            value={field.value || ""}
+                                                            placeholder="Ví dụ: A2-304"
+                                                            className={profileInputClass}
+                                                        />
                                                     </FormControl>
-                                                    <SelectContent>
-                                                        <SelectItem value="cntt">Công nghệ thông tin</SelectItem>
-                                                        <SelectItem value="ktpm">Kỹ thuật phần mềm</SelectItem>
-                                                        <SelectItem value="httt">Hệ thống thông tin</SelectItem>
-                                                        <SelectItem value="attt">An toàn thông tin</SelectItem>
-                                                    </SelectContent>
-                                                </Select>
-                                                <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
+                                                    <FormMessage />
+                                                </FormItem>
+                                            )}
+                                        />
+                                    </div>
+
                                     <FormField
                                         control={form.control}
-                                        name="office"
+                                        name="bio"
                                         render={({ field }) => (
                                             <FormItem className="grid gap-1.5">
-                                                <FormLabel className={profileLabelClass}>Phòng làm việc</FormLabel>
+                                                <FormLabel className={profileLabelClass}>Giới thiệu</FormLabel>
                                                 <FormControl>
-                                                    <Input
-                                                        {...field}
-                                                        value={field.value || ""}
-                                                        placeholder="Ví dụ: A2-304"
-                                                        className={profileInputClass}
-                                                    />
+                                                    <div className="relative">
+                                                        <Textarea
+                                                            {...field}
+                                                            value={field.value || ""}
+                                                            maxLength={280}
+                                                            placeholder="Viết ngắn gọn về chuyên môn, lĩnh vực hỗ trợ và cách sinh viên nên liên hệ..."
+                                                            className="min-h-36 rounded-xl border border-slate-300 bg-white px-4 py-3 pr-16 text-slate-900 placeholder:text-slate-400 shadow-sm shadow-slate-200/45 focus-visible:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-500/20 focus-visible:ring-offset-0 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-100 dark:placeholder:text-slate-500 dark:shadow-none dark:focus-visible:border-blue-500 dark:focus-visible:ring-blue-500/40"
+                                                        />
+                                                        <span className="pointer-events-none absolute bottom-2 right-3 font-mono text-[11px] text-slate-500 dark:text-slate-500">
+                                                            {(field.value || "").length}/280
+                                                        </span>
+                                                    </div>
                                                 </FormControl>
                                                 <FormMessage />
                                             </FormItem>
                                         )}
                                     />
-                                </div>
-
-                                <FormField
-                                    control={form.control}
-                                    name="bio"
-                                    render={({ field }) => (
-                                        <FormItem className="grid gap-1.5">
-                                            <FormLabel className={profileLabelClass}>Giới thiệu</FormLabel>
-                                            <FormControl>
-                                                <div className="relative">
-                                                    <Textarea
-                                                        {...field}
-                                                        value={field.value || ""}
-                                                        maxLength={280}
-                                                        placeholder="Viết ngắn gọn về chuyên môn, lĩnh vực hỗ trợ và cách sinh viên nên liên hệ..."
-                                                        className="min-h-36 rounded-xl border border-slate-300 bg-white px-4 py-3 pr-16 text-slate-900 placeholder:text-slate-400 shadow-sm shadow-slate-200/45 focus-visible:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-500/20 focus-visible:ring-offset-0 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-100 dark:placeholder:text-slate-500 dark:shadow-none dark:focus-visible:border-blue-500 dark:focus-visible:ring-blue-500/40"
-                                                    />
-                                                    <span className="pointer-events-none absolute bottom-2 right-3 font-mono text-[11px] text-slate-500 dark:text-slate-500">
-                                                        {(field.value || "").length}/280
-                                                    </span>
-                                                </div>
-                                            </FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                            </form>
-                        </Form>
+                                </form>
+                            </Form>
                         )}
                     </CardContent>
                 </Card>
@@ -624,26 +624,6 @@ export function SettingsView() {
 
             {/* Integrations */}
             <TabsContent value="integrations" className="grid gap-6">
-                <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-primary/8 via-primary/3 to-transparent p-5">
-                    <div className="flex items-start gap-3">
-                        <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary">
-                            <Plug className="size-5" />
-                        </div>
-                        <div className="space-y-1">
-                            <h2 className="font-semibold text-foreground">
-                                Liên kết đặt lịch của bạn
-                            </h2>
-                            <p className="text-sm leading-relaxed text-muted-foreground">
-                                NexusEdu sẽ tự động chèn liên kết này vào email
-                                gửi sinh viên thay cho liên kết mặc định. Trang
-                                đặt lịch công khai cũng nhúng trực tiếp giao
-                                diện của nhà cung cấp bạn chọn — sinh viên
-                                không phải rời NexusEdu.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
                 <Form {...form}>
                     <form
                         id="settings-booking-form"
@@ -1036,11 +1016,10 @@ export function SettingsView() {
                                         <button
                                             key={t.id}
                                             onClick={() => setTheme(t.id)}
-                                            className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
-                                                isActive
-                                                    ? "border-primary/60 bg-primary/5 ring-2 ring-primary/20"
-                                                    : "border-border/60 hover:border-border hover:bg-muted/40"
-                                            }`}
+                                            className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${isActive
+                                                ? "border-primary/60 bg-primary/5 ring-2 ring-primary/20"
+                                                : "border-border/60 hover:border-border hover:bg-muted/40"
+                                                }`}
                                         >
                                             <div className="grid size-9 place-items-center rounded-lg bg-muted">
                                                 <t.icon className="size-4" />
