@@ -15,6 +15,7 @@ from src.application.dtos.case_dtos import (
 from src.application.interfaces.background_queue import BackgroundTaskQueue
 from src.application.interfaces.ledger_query_service import PointLedgerQueryService
 from src.core.logger import logger
+from src.domain.entities.advisor import Advisor as DomainAdvisor
 from src.domain.exceptions import UserIsNotAnAdvisorError
 from src.domain.repositories.advisor_repository import AdvisorRepository
 from src.domain.repositories.badge_repository import BadgeRepository
@@ -30,6 +31,31 @@ from src.domain.value_objects.status import (
     InterventionStatus,
     TaskType,
 )
+
+DEFAULT_BOOKING_LINK = 'https://calendly.com/advisor-help'
+
+
+def _resolve_advisor_booking_link(
+    explicit_link: str | None,
+    advisor: DomainAdvisor,
+) -> str:
+    """Resolve the booking link for an AI nudge.
+
+    Priority: explicit override > advisor's preferred provider URL >
+    any non-empty advisor URL > the legacy Calendly fallback.
+    """
+    if explicit_link:
+        return explicit_link
+    pref = advisor.preferred_booking_provider
+    if pref == 'google' and advisor.google_booking_url:
+        return advisor.google_booking_url
+    if pref == 'microsoft' and advisor.microsoft_booking_url:
+        return advisor.microsoft_booking_url
+    return (
+        advisor.google_booking_url
+        or advisor.microsoft_booking_url
+        or DEFAULT_BOOKING_LINK
+    )
 
 
 class CaseCommandHandler:
@@ -174,6 +200,10 @@ class CaseCommandHandler:
         if advisor is None:
             raise UserIsNotAnAdvisorError(command.user_id)
 
+        resolved_booking_link = _resolve_advisor_booking_link(
+            command.booking_link,
+            advisor,
+        )
 
         # 1. Check for existing email record for this case
         existing_email = await self.email_repo.get_by_case(case.case_id)
@@ -208,7 +238,7 @@ class CaseCommandHandler:
             'run_email_draft_task',
             job_id=str(job_id),
             case_id=str(case.case_id),
-            booking_link=command.booking_link,
+            booking_link=resolved_booking_link,
             user_id=str(command.user_id),
         )
 
@@ -249,7 +279,7 @@ class CaseCommandHandler:
             context_str = 'Trend: ' + ' | '.join(history_lines)
 
             # 3. Generate via AI port
-            booking_link = command.booking_link or 'https://calendly.com/advisor-help'
+            booking_link = command.booking_link or DEFAULT_BOOKING_LINK
             personalized_body = await self.email_drafting_service.generate_draft(
                 student_data['student_name'],
                 context_str,
