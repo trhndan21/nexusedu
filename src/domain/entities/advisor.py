@@ -17,3 +17,6 @@ class Advisor:
     faculty: str | None = None
     office: str | None = None
     bio: str | None = None
+    google_booking_url: str | None = None
+    microsoft_booking_url: str | None = None
+    preferred_booking_provider: str | None = None
