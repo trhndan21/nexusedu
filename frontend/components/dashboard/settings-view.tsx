@@ -751,12 +751,12 @@ export function SettingsView() {
                                         <>
                                             Mở{" "}
                                             <a
-                                                href="https://outlook.office.com/bookwithme"
+                                                href="https://bookings.cloud.microsoft/bookings"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="font-medium text-primary hover:underline"
                                             >
-                                                outlook.office.com/bookwithme
+                                                bookings.cloud.microsoft/bookings
                                             </a>{" "}
                                             (đăng nhập tài khoản Microsoft
                                             365).
