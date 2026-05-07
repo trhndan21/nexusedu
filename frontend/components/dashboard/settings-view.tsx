@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import {
     User,
     Sparkles,
@@ -26,6 +25,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Slider } from "@/components/ui/slider";
 import {
     Select,
@@ -55,21 +55,6 @@ import {
     FormMessage,
 } from "@/components/ui/form";
 import { Skeleton } from "@/components/ui/skeleton";
-
-const integrations = [
-    {
-        name: "Google Calendar",
-        description: "Đồng bộ lịch hẹn",
-        connected: true,
-        logo: "/logos/google-calendar.png",
-    },
-    {
-        name: "Zalo OA",
-        description: "Nhắc qua Zalo",
-        connected: false,
-        logo: "/logos/zalo.png",
-    },
-];
 
 const sessions = [
     {
@@ -172,6 +157,9 @@ export function SettingsView() {
             faculty: "cntt",
             office: "",
             bio: "",
+            google_booking_url: "",
+            microsoft_booking_url: "",
+            preferred_booking_provider: null,
         },
     });
 
@@ -184,6 +172,10 @@ export function SettingsView() {
                 faculty: profile.faculty || "cntt",
                 office: profile.office || "",
                 bio: profile.bio || "",
+                google_booking_url: profile.google_booking_url || "",
+                microsoft_booking_url: profile.microsoft_booking_url || "",
+                preferred_booking_provider:
+                    profile.preferred_booking_provider ?? null,
             });
         }
     }, [profile, form]);
@@ -561,76 +553,150 @@ export function SettingsView() {
             </TabsContent>
 
             {/* Integrations */}
-            <TabsContent
-                value="integrations"
-                className="grid gap-4 md:grid-cols-2"
-            >
-                {integrations.map((it) => (
-                    <Card
-                        key={it.name}
-                        className="rounded-2xl border-border/60"
-                    >
-                        <CardContent className="flex items-start gap-4 p-5">
-                            <div className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl bg-muted ring-1 ring-border/60">
-                                <Image
-                                    src={it.logo || "/placeholder.svg"}
-                                    alt=""
-                                    width={32}
-                                    height={32}
-                                    className="size-8 object-contain"
+            <TabsContent value="integrations" className="grid gap-6">
+                <Card className="rounded-2xl border-border/60">
+                    <CardHeader className="pb-3">
+                        <CardTitle className="flex items-center gap-2">
+                            <Plug className="size-4 text-primary" />
+                            Liên kết đặt lịch
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="mb-5 text-sm text-muted-foreground">
+                            Dán liên kết trang đặt lịch cá nhân của bạn từ
+                            Google Calendar Appointment Schedule hoặc Microsoft
+                            Bookings with me. Nudge AI sẽ chèn liên kết này thay
+                            cho liên kết mặc định, và trang đặt lịch công khai
+                            sẽ nhúng trực tiếp giao diện đặt lịch của nhà cung
+                            cấp.
+                        </p>
+                        <Form {...form}>
+                            <form
+                                id="settings-booking-form"
+                                onSubmit={form.handleSubmit(onSubmit)}
+                                className="grid gap-5"
+                            >
+                                <FormField
+                                    control={form.control}
+                                    name="google_booking_url"
+                                    render={({ field }) => (
+                                        <FormItem className="grid gap-1.5">
+                                            <FormLabel
+                                                className={profileLabelClass}
+                                            >
+                                                Google Calendar Appointment
+                                                Schedule
+                                            </FormLabel>
+                                            <FormControl>
+                                                <Input
+                                                    {...field}
+                                                    value={field.value || ""}
+                                                    type="url"
+                                                    placeholder="https://calendar.app.google/..."
+                                                    className={
+                                                        profileInputClass
+                                                    }
+                                                />
+                                            </FormControl>
+                                            <p className="text-xs text-muted-foreground">
+                                                Lấy từ Google Calendar →
+                                                Settings → Appointment schedules
+                                                → Share booking page.
+                                            </p>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
                                 />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                                <div className="flex items-center gap-2">
-                                    <h3 className="font-semibold">{it.name}</h3>
-                                    {it.connected ? (
-                                        <Badge className="rounded-md bg-emerald-500/15 text-emerald-600 hover:bg-emerald-500/20 dark:text-emerald-400">
-                                            <Check className="size-3" />
-                                            Đã kết nối
-                                        </Badge>
-                                    ) : (
-                                        <Badge
-                                            variant="outline"
-                                            className="rounded-md"
-                                        >
-                                            Chưa kết nối
-                                        </Badge>
-                                    )}
-                                </div>
-                                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                                    {it.description}
-                                </p>
-                                <div className="mt-3 flex gap-2">
-                                    {it.connected ? (
-                                        <>
-                                            <Button
-                                                variant="outline"
-                                                size="sm"
-                                                className="rounded-lg"
+
+                                <FormField
+                                    control={form.control}
+                                    name="microsoft_booking_url"
+                                    render={({ field }) => (
+                                        <FormItem className="grid gap-1.5">
+                                            <FormLabel
+                                                className={profileLabelClass}
                                             >
-                                                Cấu hình
-                                            </Button>
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                className="rounded-lg text-destructive hover:text-destructive"
-                                            >
-                                                Ngắt kết nối
-                                            </Button>
-                                        </>
-                                    ) : (
-                                        <Button
-                                            size="sm"
-                                            className="rounded-lg"
-                                        >
-                                            Kết nối
-                                        </Button>
+                                                Microsoft Bookings with me
+                                            </FormLabel>
+                                            <FormControl>
+                                                <Input
+                                                    {...field}
+                                                    value={field.value || ""}
+                                                    type="url"
+                                                    placeholder="https://outlook.office.com/bookwithme/..."
+                                                    className={
+                                                        profileInputClass
+                                                    }
+                                                />
+                                            </FormControl>
+                                            <p className="text-xs text-muted-foreground">
+                                                Lấy từ outlook.office.com/bookwithme
+                                                → Share my page.
+                                            </p>
+                                            <FormMessage />
+                                        </FormItem>
                                     )}
+                                />
+
+                                <FormField
+                                    control={form.control}
+                                    name="preferred_booking_provider"
+                                    render={({ field }) => (
+                                        <FormItem className="grid gap-2">
+                                            <FormLabel
+                                                className={profileLabelClass}
+                                            >
+                                                Nhà cung cấp ưu tiên cho nudge
+                                            </FormLabel>
+                                            <FormControl>
+                                                <RadioGroup
+                                                    value={field.value ?? ""}
+                                                    onValueChange={(v) =>
+                                                        field.onChange(
+                                                            v === ""
+                                                                ? null
+                                                                : v,
+                                                        )
+                                                    }
+                                                    className="grid gap-2"
+                                                >
+                                                    <Label className="flex items-center gap-2 text-sm font-normal text-foreground">
+                                                        <RadioGroupItem value="" />
+                                                        Tự động (ưu tiên Google
+                                                        nếu cả hai có)
+                                                    </Label>
+                                                    <Label className="flex items-center gap-2 text-sm font-normal text-foreground">
+                                                        <RadioGroupItem value="google" />
+                                                        Google
+                                                    </Label>
+                                                    <Label className="flex items-center gap-2 text-sm font-normal text-foreground">
+                                                        <RadioGroupItem value="microsoft" />
+                                                        Microsoft
+                                                    </Label>
+                                                </RadioGroup>
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+
+                                <div className="flex justify-end">
+                                    <Button
+                                        type="submit"
+                                        disabled={
+                                            updateProfileMutation.isPending
+                                        }
+                                        className="rounded-lg"
+                                    >
+                                        {updateProfileMutation.isPending
+                                            ? "Đang lưu..."
+                                            : "Lưu liên kết"}
+                                    </Button>
                                 </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                ))}
+                            </form>
+                        </Form>
+                    </CardContent>
+                </Card>
             </TabsContent>
 
             {/* Security */}
