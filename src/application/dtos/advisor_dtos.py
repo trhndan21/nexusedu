@@ -1,7 +1,7 @@
 """DTOs for advisor-related operations."""
 
 from dataclasses import dataclass
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, EmailStr, Field, PositiveInt
@@ -71,6 +71,9 @@ class AdvisorProfileDTO(BaseModel):
     faculty: str | None = None
     office: str | None = None
     bio: str | None = None
+    google_booking_url: str | None = None
+    microsoft_booking_url: str | None = None
+    preferred_booking_provider: Literal['google', 'microsoft'] | None = None
 
     metrics: AdvisorMetricsDTO | None = None
 
