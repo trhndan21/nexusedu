@@ -204,12 +204,16 @@ export function CaseStudyCard({ data: c }: { data: CaseStudy }) {
           tint: "bg-success/10 text-success",
           stripe: "from-success/40 via-success/10 to-transparent",
           metric: "text-success",
+          rail: "bg-success/60",
+          glow: "from-success/8 to-transparent",
         }
       : {
           ring: "ring-primary/15",
           tint: "bg-primary/10 text-primary",
           stripe: "from-primary/40 via-primary/10 to-transparent",
           metric: "text-primary",
+          rail: "bg-primary/60",
+          glow: "from-primary/8 to-transparent",
         }
 
   const Icon = c.icon
@@ -224,64 +228,80 @@ export function CaseStudyCard({ data: c }: { data: CaseStudy }) {
   return (
     <Card
       className={cn(
-        "relative flex flex-col overflow-hidden rounded-2xl border-border/60 bg-white ring-1 transition-shadow hover:shadow-md dark:bg-slate-900/40",
+        "group relative overflow-hidden rounded-2xl border-border/60 bg-white ring-1 transition-all hover:shadow-md hover:-translate-y-0.5 dark:bg-slate-900/40",
         accent.ring,
       )}
     >
       <div
         aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r",
-          accent.stripe,
+          "pointer-events-none absolute inset-y-0 left-0 w-1",
+          accent.rail,
+        )}
+      />
+      <div
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r opacity-60",
+          accent.glow,
         )}
       />
 
-      <CardHeader className="pb-3">
-        <Badge
-          variant="secondary"
-          className={cn(
-            "w-fit gap-1 rounded-md font-medium hover:bg-current/10",
-            accent.tint,
-          )}
-        >
-          <Icon className="size-3" />
-          {c.course}
-        </Badge>
-
-        {/* Big number transform — the visual centerpiece */}
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="font-mono text-xl font-medium text-muted-foreground line-through decoration-muted-foreground/40">
-            {c.before}
-          </span>
-          <ArrowRight className="size-4 text-muted-foreground" />
-          <span
-            className={cn(
-              "font-serif text-3xl font-bold tabular-nums",
-              accent.metric,
-            )}
-          >
-            {c.after}
-          </span>
-          <span className="ml-auto text-[11px] uppercase tracking-wide text-muted-foreground">
-            <span className="mx-1">{c.metricLabel}</span>
-          </span>
+      <CardContent className="relative grid gap-5 p-5 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.2fr)] md:items-center md:gap-6 md:p-6">
+        {/* Left: student + course */}
+        <div className="flex items-center gap-3 min-w-0">
+          <Avatar className="size-11 shrink-0 ring-2 ring-white dark:ring-slate-900">
+            <AvatarFallback className={cn("text-sm font-semibold", accent.tint)}>
+              {initials}
+            </AvatarFallback>
+          </Avatar>
+          <div className="min-w-0">
+            <div className="truncate font-semibold leading-tight">
+              {c.studentName}
+            </div>
+            <Badge
+              variant="secondary"
+              className={cn(
+                "mt-1 w-fit gap-1 rounded-md font-medium hover:bg-current/10",
+                accent.tint,
+              )}
+            >
+              <Icon className="size-3" />
+              {c.course}
+            </Badge>
+          </div>
         </div>
-      </CardHeader>
 
-      <CardContent className="mt-auto flex flex-col gap-3 pt-0">
-        <figure className="rounded-xl border border-border/60 bg-muted/40 p-3">
-          <Quote className="size-3.5 text-muted-foreground/70" aria-hidden />
-          <blockquote className="mt-1 text-sm leading-relaxed text-foreground">
+        {/* Middle: before → after transformation */}
+        <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-1.5 md:border-l md:border-border/60 md:pl-6">
+          <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground md:order-first">
+            {c.metricLabel}
+          </span>
+          <div className="flex items-baseline gap-2">
+            <span className="font-mono text-base font-medium text-muted-foreground line-through decoration-muted-foreground/40">
+              {c.before}
+            </span>
+            <ArrowRight className="size-4 text-muted-foreground" />
+            <span
+              className={cn(
+                "font-serif text-3xl font-bold leading-none tabular-nums md:text-4xl",
+                accent.metric,
+              )}
+            >
+              {c.after}
+            </span>
+          </div>
+        </div>
+
+        {/* Right: quote */}
+        <figure className="relative md:border-l md:border-border/60 md:pl-6">
+          <Quote
+            className="absolute -top-1 -left-1 size-5 text-muted-foreground/20 md:left-5"
+            aria-hidden
+          />
+          <blockquote className="text-pretty pl-6 text-sm italic leading-relaxed text-foreground md:pl-8">
             {c.quote}
           </blockquote>
-          <figcaption className="mt-2 flex items-center gap-2 text-xs">
-            <Avatar className="size-6">
-              <AvatarFallback className={cn("text-[10px] font-medium", accent.tint)}>
-                {initials}
-              </AvatarFallback>
-            </Avatar>
-            <span className="truncate font-medium">{c.studentName}</span>
-          </figcaption>
         </figure>
       </CardContent>
     </Card>
