@@ -6,10 +6,10 @@ from enum import StrEnum
 class RiskStatus(StrEnum):
     """Student risk status levels."""
 
-    NORMAL = 'Normal'
-    ELEVATED = 'Elevated'
-    CRITICAL = 'Critical'
-    UNKNOWN = 'Unknown'
+    NORMAL = 'NORMAL'
+    ELEVATED = 'ELEVATED'
+    CRITICAL = 'CRITICAL'
+    UNKNOWN = 'UNKNOWN'
 
 
 class InterventionStatus(StrEnum):

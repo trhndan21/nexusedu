@@ -42,10 +42,10 @@ export type BackendInterventionStatus = z.infer<
 >;
 
 export const BackendRiskStatusSchema = z.enum([
-    "Normal",
-    "Elevated",
-    "Critical",
-    "Unknown",
+    "NORMAL",
+    "ELEVATED",
+    "CRITICAL",
+    "UNKNOWN",
 ]);
 export type BackendRiskStatus = z.infer<typeof BackendRiskStatusSchema>;
 
